@@ -1,0 +1,19 @@
+{
+  "name": "agendai",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "devDependencies": {
+    "@biomejs/biome": "2.6.2"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "build": "pnpm --filter \"./apps/*\" build",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "typecheck": "pnpm --filter \"./apps/*\" typecheck",
+    "test": "pnpm --filter @agendai/api test",
+    "test:e2e": "pnpm --filter @agendai/api test:e2e",
+    "db:migrate": "pnpm --filter @agendai/api db:migrate",
+    "db:seed": "pnpm --filter @agendai/api db:seed"
+  }
+}
