@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #172036;
+  --color-ink-soft: #2a3550;
+  --color-paper: #f4f6fa;
+  --color-sheet: #ffffff;
+  --color-rule: #dce1ea;
+  --color-muted: #5b6478;
+  --color-faint: #8a93a6;
+  --color-marker: #ffd84d;
+  --color-marker-green: #7be0b0;
+  --color-marker-blue: #9db4ff;
+  --color-marker-pink: #ff9eb5;
+  --color-danger: #c2334d;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --animate-swipe: swipe 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes swipe {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-marker);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  /*
+   * The signature of the product: a highlighter stroke, like the ones a
+   * receptionist draws over a paper agenda. Irregular corners and a fading
+   * start/end keep it from looking like a flat rectangle.
+   */
+  .marker {
+    --marker: var(--color-marker);
+    background-image: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--marker) 55%, transparent) 0%,
+      var(--marker) 3%,
+      var(--marker) 96%,
+      color-mix(in srgb, var(--marker) 60%, transparent) 100%
+    );
+    border-radius: 4px 12px 5px 14px / 12px 5px 14px 4px;
+  }
+
+  /* Highlights only the lower part of a line of text. */
+  .marker-text {
+    --marker: var(--color-marker);
+    background-image: linear-gradient(
+      100deg,
+      transparent 0.5%,
+      var(--marker) 2%,
+      var(--marker) 97%,
+      transparent 99.5%
+    );
+    background-size: 100% 46%;
+    background-position: 0 88%;
+    background-repeat: no-repeat;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding: 0 0.12em;
+    margin: 0 -0.12em;
+  }
+
+  /* Ruled paper: the background of the agenda and of the auth pages. */
+  .ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 39px,
+      var(--color-rule) 39px,
+      var(--color-rule) 40px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
